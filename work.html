@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>task list</title>
+  <style>
+    body{
+        font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+        background: lightblue;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .ts{
+      background: lightcyan;
+      padding: 30px;
+      border-radius: 20px;
+      width: 350px;
+      text-align: center;
+    }
+    h1{
+      margin-bottom: 20px;
+    }
+    input{
+      padding: 10px;
+      width: 70%;
+      border: 2px solid gray;
+      border-radius: 10px;
+    }
+    button{
+      padding: 10px;
+      background: green;
+      color: white;
+      border-radius: 10px;
+      margin-left: 5px;
+      transition: 0.3s;
+    }
+    button:hover{
+      background: lightgreen;
+    }
+    ul{
+      padding: 0;
+      margin-top: 20px;
+    }
+    li{
+      background: lightgoldenrodyellow;
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    li.completed{
+      text-decoration: line-through;
+      color: gray;
+    }
+    .delete{
+      background: red;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 6px;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .delete:hover{
+      background: lightcoral;
+    }
+  </style>
+</head>
+<body>
+  <div class="ts">
+    <h1>task list</h1>
+    <input type="text" id="taskInput" placeholder="enter a new task...">
+    <button onclick="addTask()">addition</button>
+    <ul id="taskList"></ul>
+  </div>
+
+  <script>
+    function addTask(){
+      let taskInput = document.getElementById("taskInput");
+      let taskText = taskInput.value.trim();
+      if(taskText === ""){
+        alert("write a task first");
+        return;
+      }
+
+      let li = document.createElement("li");
+      li.textContent = taskText
+    
+      li.addEventListener("click", function(){
+        li.classList.toggle("completed");
+      });
+      
+      let deleteBtn = document.createElement("button");
+      deleteBtn.textContent = "X";
+      deleteBtn.classList.add("delete");
+      deleteBtn.onclick = function(){
+        li.remove();
+      };
+
+      li.appendChild(deleteBtn);
+      document.getElementById("taskList").appendChild(li);
+
+      taskInput.value = ""; 
+    }
+  </script>
+</body>
+</html>
